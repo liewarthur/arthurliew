@@ -181,6 +181,38 @@
             padding-left: 2rem;
         }
 
+
+        /* --- LANGUAGE TOGGLE --- */
+        .lang-toggle {
+            order: 3;
+            margin-left: 2rem;
+            background: none;
+            border: 0;
+            padding: 0.25rem 0;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .lang-toggle .lang-sep { margin: 0 0.5rem; opacity: 0.4; }
+        .lang-toggle span[data-lang] { transition: color 0.2s; }
+        html:not([lang="zh-Hant"]) .lang-toggle [data-lang="en"],
+        html[lang="zh-Hant"] .lang-toggle [data-lang="zh"] { color: var(--accent-color); font-weight: 700; }
+        .lang-toggle:hover span[data-lang] { color: var(--text-main); }
+        html[lang="zh-Hant"] [data-zh-hide] { display: none; }
+
+        @media (max-width: 1100px) {
+            .lang-toggle { margin-left: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .lang-toggle { order: 0; margin-left: auto; margin-right: 0.75rem; }
+            .menu-toggle { margin-left: 0; }
+        }
+
         /* --- HERO SECTION --- */
         .hero {
             min-height: 100vh;
@@ -848,14 +880,15 @@
 
     <header>
         <div class="logo">Arthur Liew 劉安華</div>
+        <button class="lang-toggle" type="button" aria-label="Switch language"><span data-lang="en">EN</span><span class="lang-sep">|</span><span data-lang="zh">中文</span></button>
         <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
         <div class="header-right">
             <nav>
                 <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#project">Project</a></li>
-                    <li><a href="#recognition">Recognition</a></li>
-                    <li><a href="#inquiry">Collaborate</a></li>
+                    <li><a href="#home" data-zh="首頁">Home</a></li>
+                    <li><a href="#project" data-zh="作品">Project</a></li>
+                    <li><a href="#recognition" data-zh="獎項">Recognition</a></li>
+                    <li><a href="#inquiry" data-zh="合作">Collaborate</a></li>
                 </ul>
             </nav>
             <div class="social-links top-social">
@@ -871,18 +904,18 @@
         <div class="hero-photo" role="img" aria-label="Arthur Liew, film director"></div>
         <div class="hero-inner">
             <div class="hero-text">
-                <h1>Where ancient stories meet future vision.</h1>
-                <p class="hero-sub">Rooted in folklore and tradition, reimagined through technology, AI, and the ambition to see what no frame has captured before.</p>
+                <h1 data-zh="古老的故事，遇見未來的視野。">Where ancient stories meet future vision.</h1>
+                <p class="hero-sub" data-zh="根植於民間傳說與傳統，透過科技與 AI，以及看見前所未見之畫面的野心，重新想像。">Rooted in folklore and tradition, reimagined through technology, AI, and the ambition to see what no frame has captured before.</p>
                 <div class="about-text">
-                    <p>Arthur is a Kuala Lumpur-based film director and educator — where technical craft meets cinematic instinct.</p>
-                    <p>Founder of production house <a href="https://blackdotmsia.com/" target="_blank" rel="noopener" class="inline-link">BLACKDOTPEOPLE</a>, his work spans commercial campaigns to short films. A member of FDAM (Film Directors' Association of Malaysia) and PROFIMA (Professional Film Workers Association of Malaysia), rooted in Malaysia's creative industry.</p>
-                    <p>An alumnus of the BIFAN+ Fantastic Film School and selected for the Kyoto Filmmakers Lab Masters Session, Arthur directs, lectures, and explores the frontier of AI-driven visual storytelling — always evolving, always story-first.</p>
+                    <p data-zh="劉安華，常駐吉隆坡的電影導演與教育者——遊走於技術工藝與電影直覺之間。">Arthur is a Kuala Lumpur-based film director and educator — where technical craft meets cinematic instinct.</p>
+                    <p data-zh="製作公司 &lt;a href=&quot;https://blackdotmsia.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;inline-link&quot;&gt;BLACKDOTPEOPLE&lt;/a&gt; 創辦人，作品橫跨商業廣告與短片。馬來西亞電影導演協會（FDAM）及馬來西亞專業電影工作者協會（PROFIMA）會員，扎根於馬來西亞創意產業。">Founder of production house <a href="https://blackdotmsia.com/" target="_blank" rel="noopener" class="inline-link">BLACKDOTPEOPLE</a>, his work spans commercial campaigns to short films. A member of FDAM (Film Directors' Association of Malaysia) and PROFIMA (Professional Film Workers Association of Malaysia), rooted in Malaysia's creative industry.</p>
+                    <p data-zh="BIFAN+ 奇幻電影學校校友，並入選京都電影人實驗室大師班（Kyoto Filmmakers Lab Masters Session）。他執導、授課，並探索 AI 影像敘事的前沿——不斷進化，永遠以故事為先。">An alumnus of the BIFAN+ Fantastic Film School and selected for the Kyoto Filmmakers Lab Masters Session, Arthur directs, lectures, and explores the frontier of AI-driven visual storytelling — always evolving, always story-first.</p>
                 </div>
                 <div class="partner-chips">
-                    <span>CapCut Creative Partner</span>
-                    <span>Pollo AI Creative Partner</span>
-                    <span>YouArt Creative Partner</span>
-                    <span>SHAIKE Certified Creator</span>
+                    <span data-zh="CapCut 創作夥伴">CapCut Creative Partner</span>
+                    <span data-zh="Pollo AI 創作夥伴">Pollo AI Creative Partner</span>
+                    <span data-zh="YouArt 創作夥伴">YouArt Creative Partner</span>
+                    <span data-zh="SHAIKE 認證創作者">SHAIKE Certified Creator</span>
                 </div>
             </div>
             <div class="hero-decor">
@@ -894,7 +927,7 @@
     </section>
 
     <section id="project">
-        <div class="section-title section-title--bracket" aria-label="Project">P R O J E C T</div>
+        <div class="section-title section-title--bracket" aria-label="Project" data-zh="作　品">P R O J E C T</div>
         <div class="showcase-grid">
             
             <div class="card" data-modal-target="modal-project-4">
@@ -902,8 +935,8 @@
                     <img src="littleangel1.jpg" alt="Little Angel still" onerror="this.style.display='none';">
                 </div>
                 <div class="card-meta">
-                    <h3>Little Angel</h3>
-                    <p>Drama Short</p>
+                    <h3>《小天使》Little Angel</h3>
+                    <p data-zh="劇情短片">Drama Short</p>
                 </div>
             </div>
 
@@ -912,8 +945,8 @@
                     <img src="alone1.jpg" alt="Narrative Production Showcase" onerror="this.style.display='none';">
                 </div>
                 <div class="card-meta">
-                    <h3>Don't Want To Die Alone</h3>
-                    <p>Drama Short</p>
+                    <h3>《不想孤單離去》Don't Want To Die Alone</h3>
+                    <p data-zh="劇情短片">Drama Short</p>
                 </div>
             </div>
             
@@ -923,7 +956,7 @@
                 </div>
                 <div class="card-meta">
                     <h3>《血債》Blood Debt</h3>
-                    <p>Horror Short</p>
+                    <p data-zh="恐怖短片">Horror Short</p>
                 </div>
             </div>
             
@@ -933,25 +966,25 @@
                 </div>
                 <div class="card-meta">
                     <h3>《童影》Spirit Whisperer</h3>
-                    <p>Feature Film · In Development</p>
+                    <p data-zh="長片 · 開發中">Feature Film · In Development</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section id="recognition">
-        <div class="section-title section-title--bracket" aria-label="Recognition">R E C O G N I T I O N</div>
+        <div class="section-title section-title--bracket" aria-label="Recognition" data-zh="獎　項">R E C O G N I T I O N</div>
         <ul class="recognition-list">
-            <li><span class="festival">SIGGRAPH Asia AI Film Frontiers</span><span class="result">Semi-Finalist</span></li>
-            <li><span class="festival">AI Film Festival Japan</span><span class="result">Official Selection · 2 Films</span></li>
-            <li><span class="festival">Asian AIGC Hackathon Grand Finals @ Asia TV Forum &amp; Market<span class="loc"> • Singapore</span></span><span class="result">Finalist</span></li>
-            <li><span class="festival">Seoul International AI Film Festival</span><span class="result">Nominee</span></li>
-            <li><span class="festival">K-Culture AI International Film Festival<span class="loc"> • Seoul</span></span><span class="result">Finalist</span></li>
-            <li><span class="festival">Hot Springs International Horror Film Festival<span class="loc"> • Arkansas, USA</span></span><span class="result">Official Selection</span></li>
-            <li><span class="festival">Los Angeles Fantasy Fest</span><span class="result">Nominee</span></li>
-            <li><span class="festival">AI Artist<span class="loc"> • Beijing</span></span><span class="result">Official Selection · 2 Films · Honorable Mention</span></li>
-            <li><span class="festival">NOMOREFROG AI Film Awards<span class="loc"> • Seoul</span></span><span class="result">The PINK FROG Award (Grand Prize) · Best AI Music Video · Best AI Experimental Film</span></li>
-            <li><span class="festival">AI Short Film Festival of Larissa<span class="loc"> • Greece</span></span><span class="result">Official Selection</span></li>
+            <li><span class="festival">SIGGRAPH Asia AI Film Frontiers</span><span class="result" data-zh="準決賽入圍">Semi-Finalist</span></li>
+            <li><span class="festival">AI Film Festival Japan</span><span class="result" data-zh="正式入選 · 兩部作品">Official Selection · 2 Films</span></li>
+            <li><span class="festival">Asian AIGC Hackathon Grand Finals @ Asia TV Forum &amp; Market<span class="loc" data-zh=" • 新加坡"> • Singapore</span></span><span class="result" data-zh="決賽入圍">Finalist</span></li>
+            <li><span class="festival">Seoul International AI Film Festival</span><span class="result" data-zh="提名">Nominee</span></li>
+            <li><span class="festival">K-Culture AI International Film Festival<span class="loc" data-zh=" • 首爾"> • Seoul</span></span><span class="result" data-zh="決賽入圍">Finalist</span></li>
+            <li><span class="festival">Hot Springs International Horror Film Festival<span class="loc" data-zh=" • 美國阿肯色州"> • Arkansas, USA</span></span><span class="result" data-zh="正式入選">Official Selection</span></li>
+            <li><span class="festival">Los Angeles Fantasy Fest</span><span class="result" data-zh="提名">Nominee</span></li>
+            <li><span class="festival">AI Artist<span class="loc" data-zh=" • 北京"> • Beijing</span></span><span class="result" data-zh="正式入選 · 兩部作品 · 榮譽提名">Official Selection · 2 Films · Honorable Mention</span></li>
+            <li><span class="festival">NOMOREFROG AI Film Awards<span class="loc" data-zh=" • 首爾"> • Seoul</span></span><span class="result" data-zh="PINK FROG 大獎 · 最佳 AI 音樂錄像 · 最佳 AI 實驗電影">The PINK FROG Award (Grand Prize) · Best AI Music Video · Best AI Experimental Film</span></li>
+            <li><span class="festival">AI Short Film Festival of Larissa<span class="loc" data-zh=" • 希臘"> • Greece</span></span><span class="result" data-zh="正式入選">Official Selection</span></li>
         </ul>
     </section>
 
@@ -968,12 +1001,12 @@
 
             <div class="modal-content">
                 <div class="modal-header-meta">
-                    <span>Short Film - In Competition</span>
+                    <span data-zh="短片 · 競賽入圍">Short Film - In Competition</span>
                 </div>
-                <h2>LITTLE ANGEL</h2>
+                <h2>《小天使》LITTLE ANGEL</h2>
                 <div class="modal-tool">Seedance 2.5</div>
                 <div class="modal-body">
-                    <p>A father drives his sickly wife across a country at war toward the only hospital. At the military checkpoint where miscommunication escalates, his voice is heard as a threat, until his seven-year-old son speaks.</p>
+                    <p data-zh="一名父親載著病重的妻子，穿越戰火中的國度，駛向唯一的醫院。在軍方檢查站，誤會不斷升級，他的聲音被當成威脅——直到他七歲的兒子開口。">A father drives his sickly wife across a country at war toward the only hospital. At the military checkpoint where miscommunication escalates, his voice is heard as a threat, until his seven-year-old son speaks.</p>
                 </div>
             </div>
         </div>
@@ -992,18 +1025,18 @@
 
             <div class="modal-content">
                 <div class="modal-header-meta">
-                    <span>Short Film - In Competition</span>
+                    <span data-zh="短片 · 競賽入圍">Short Film - In Competition</span>
                 </div>
-                <h2>DON'T WANT TO DIE ALONE</h2>
+                <h2>《不想孤單離去》DON'T WANT TO DIE ALONE</h2>
                 <div class="modal-tool">Seedance 2.0 Fast</div>
                 <div class="modal-body">
-                    <p>An NGO worker handles the dead who have no one — unidentified, unclaimed bodies, absent next-of-kin, funerals for strangers.</p>
-                    <p>She's good at sitting with other people's grief. But for her own mother — it's always later, always after this case.</p>
+                    <p data-zh="她是一名非政府組織工作者，專為無人送別的亡者善後——身分不明、無人認領的遺體，缺席的親屬，為陌生人舉辦的葬禮。">An NGO worker handles the dead who have no one — unidentified, unclaimed bodies, absent next-of-kin, funerals for strangers.</p>
+                    <p data-zh="她很懂得陪伴別人的哀傷。但對自己的母親——永遠是「以後再說」，永遠是「等這個案子結束」。">She's good at sitting with other people's grief. But for her own mother — it's always later, always after this case.</p>
                     <div class="film-laurels">
-                        <span>SIGGRAPH Asia AI Film Frontiers · Semi-Finalist</span>
-                        <span>AI Film Festival Japan · Official Selection</span>
-                        <span>AI Short Film Festival of Larissa · Official Selection</span>
-                        <span>AI Artist · Official Selection</span>
+                        <span data-zh="SIGGRAPH Asia AI Film Frontiers · 準決賽入圍">SIGGRAPH Asia AI Film Frontiers · Semi-Finalist</span>
+                        <span data-zh="AI Film Festival Japan · 正式入選">AI Film Festival Japan · Official Selection</span>
+                        <span data-zh="AI Short Film Festival of Larissa · 正式入選">AI Short Film Festival of Larissa · Official Selection</span>
+                        <span data-zh="AI Artist · 正式入選">AI Artist · Official Selection</span>
                     </div>
                     
                     <div class="video-container">
@@ -1034,23 +1067,23 @@
 
             <div class="modal-content">
                 <div class="modal-header-meta">
-                    <span>Short Film - In Competition</span>
+                    <span data-zh="短片 · 競賽入圍">Short Film - In Competition</span>
                 </div>
                 <h2>《血債》BLOOD DEBT</h2>
                 <div class="modal-tool">Seedance 2.0</div>
                 <div class="modal-body">
                     <p>許願時，必有債。 血債，血償。 一個走投無路的男人踏入森林，以命換願——卻不知他將以血償還這筆血債。 </p>
-                    <p>When you wish, there is a debt. Blood debt, blood pays. A man with nowhere left to turn enters the forest to bargain — offering his life for a wish, not knowing the blood debt he must repay. </p>
+                    <p data-zh-hide>When you wish, there is a debt. Blood debt, blood pays. A man with nowhere left to turn enters the forest to bargain — offering his life for a wish, not knowing the blood debt he must repay. </p>
                     <div class="film-laurels">
-                        <span>AI Film Festival Japan · Official Selection</span>
-                        <span>Seoul International AI Film Festival · Nominee</span>
-                        <span>K-Culture AI International Film Festival · Finalist</span>
-                        <span>Hot Springs International Horror Film Festival · Official Selection</span>
-                        <span>NOMOREFROG AI Film Awards · Best AI Experimental Film</span>
-                        <span>Los Angeles Fantasy Fest · Nominee</span>
-                        <span>AI Artist · Honorable Mention</span>
+                        <span data-zh="AI Film Festival Japan · 正式入選">AI Film Festival Japan · Official Selection</span>
+                        <span data-zh="Seoul International AI Film Festival · 提名">Seoul International AI Film Festival · Nominee</span>
+                        <span data-zh="K-Culture AI International Film Festival · 決賽入圍">K-Culture AI International Film Festival · Finalist</span>
+                        <span data-zh="Hot Springs International Horror Film Festival · 正式入選">Hot Springs International Horror Film Festival · Official Selection</span>
+                        <span data-zh="NOMOREFROG AI Film Awards · 最佳 AI 實驗電影">NOMOREFROG AI Film Awards · Best AI Experimental Film</span>
+                        <span data-zh="Los Angeles Fantasy Fest · 提名">Los Angeles Fantasy Fest · Nominee</span>
+                        <span data-zh="AI Artist · 榮譽提名">AI Artist · Honorable Mention</span>
                     </div>
-                    <a href="https://yaoyo.tv/v/9a8a0ea8-09da-456e-a20b-9c61fcabd3ef" target="_blank" rel="noopener" class="btn" style="margin-top: 2.25rem;">Watch on YAOYO</a>
+                    <a href="https://yaoyo.tv/v/9a8a0ea8-09da-456e-a20b-9c61fcabd3ef" target="_blank" rel="noopener" class="btn" style="margin-top: 2.25rem;" data-zh="在 YAOYO 觀看">Watch on YAOYO</a>
                 </div>
             </div>
         </div>
@@ -1069,13 +1102,13 @@
 
             <div class="modal-content">
                 <div class="modal-header-meta">
-                    <span>Feature Film - In Development</span>
+                    <span data-zh="長片 · 開發中">Feature Film - In Development</span>
                 </div>
                 <h2>《童影》SPIRIT WHISPERER</h2>
                 <div class="modal-body">
-                    <p>An 11-year-old girl with a dismissive mother is sent to a temple after a horrifying encounter with spirits. She discovers her ability to become a spirit medium but when she returns, her mother realizes the daughter who came back isn't the same who left. </p>
+                    <p data-zh="一名十一歲女孩，母親對她冷漠輕忽。一次與靈體的駭人遭遇後，她被送往廟宇，發現自己擁有成為靈媒的能力。然而當她回到家，母親察覺——回來的女兒，已不再是離開時的那個她。">An 11-year-old girl with a dismissive mother is sent to a temple after a horrifying encounter with spirits. She discovers her ability to become a spirit medium but when she returns, her mother realizes the daughter who came back isn't the same who left. </p>
                     <div class="film-laurels">
-                        <span>Officially selected for the Busan Asian Film School (AFiS) Feature Film Development Lab 2025</span>
+                        <span data-zh="入選 2025 釜山亞洲電影學校（AFiS）長片開發實驗室">Officially selected for the Busan Asian Film School (AFiS) Feature Film Development Lab 2025</span>
                     </div>
                 </div>
             </div>
@@ -1084,24 +1117,43 @@
 
 
     <section id="inquiry" style="text-align: center; padding: 5rem 10%; background: var(--bg-color);">
-        <div class="section-title section-title--bracket" aria-label="Collaborate">C O L L A B O R A T E</div>
-        <h2 style="font-size: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: 2rem;">Let's connect!</h2>
+        <div class="section-title section-title--bracket" aria-label="Collaborate" data-zh="合　作">C O L L A B O R A T E</div>
+        <h2 style="font-size: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: 2rem;" data-zh="一起合作吧！">Let's connect!</h2>
         <div class="cta-row">
-            <a href="https://forms.gle/H8fPZixAtAjLak7F7" target="_blank" rel="noopener" class="btn">Inquiry Form</a>
-            <a href="https://blackdotmsia.com/" target="_blank" rel="noopener" class="btn">Live Production</a>
+            <a href="https://forms.gle/H8fPZixAtAjLak7F7" target="_blank" rel="noopener" class="btn" data-zh="合作洽詢">Inquiry Form</a>
+            <a href="https://blackdotmsia.com/" target="_blank" rel="noopener" class="btn" data-zh="實拍製作">Live Production</a>
         </div>
     </section>
 
     <section id="contact" class="contact">
-        <h2>Let's resurrect a story the world forgot.</h2>
-        <p>Open to collaborations in commercial direction, visual storytelling, and AI-driven creative work — worldwide.</p>
+        <h2 data-zh="讓我們一起喚醒被世界遺忘的故事。">Let's resurrect a story the world forgot.</h2>
+        <p data-zh="歡迎全球合作：商業廣告執導、影像敘事，以及 AI 創意製作。">Open to collaborations in commercial direction, visual storytelling, and AI-driven creative work — worldwide.</p>
         
         <footer>
-            &copy; 2026 arthurliew.com. All rights reserved.
+            <span data-zh="&amp;copy; 2026 arthurliew.com 版權所有">&copy; 2026 arthurliew.com. All rights reserved.</span>
         </footer>
     </section>
 
     <script>
+
+        /* --- LANGUAGE SWITCH (EN / 中文) --- */
+        (function () {
+            const nodes = document.querySelectorAll('[data-zh]');
+            nodes.forEach(el => { el.dataset.en = el.innerHTML; });
+            function setLang(lang) {
+                const zh = lang === 'zh';
+                document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+                nodes.forEach(el => { el.innerHTML = zh ? el.dataset.zh : el.dataset.en; });
+                try { localStorage.setItem('site-lang', lang); } catch (e) {}
+            }
+            let saved = null;
+            try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+            if (saved === 'zh') setLang('zh');
+            document.querySelector('.lang-toggle').addEventListener('click', () => {
+                setLang(document.documentElement.lang === 'zh-Hant' ? 'en' : 'zh');
+            });
+        })();
+
         /* --- PHONE MENU TOGGLE --- */
         const siteHeader = document.querySelector('header');
         const menuToggle = document.querySelector('.menu-toggle');
