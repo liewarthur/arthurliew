@@ -1148,7 +1148,7 @@
             }
             let saved = null;
             try { saved = localStorage.getItem('site-lang'); } catch (e) {}
-            if (saved === 'zh') setLang('zh');
+            setLang(saved === 'en' ? 'en' : 'zh');   // Chinese by default
             document.querySelector('.lang-toggle').addEventListener('click', () => {
                 setLang(document.documentElement.lang === 'zh-Hant' ? 'en' : 'zh');
             });
