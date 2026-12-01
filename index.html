@@ -687,6 +687,11 @@
             border-color: var(--accent-color);
         }
 
+        /* Contact pop-up */
+        .modal-wrapper.contact-wrapper { max-width: 460px; height: 88vh; max-height: 88vh; overflow: hidden; background: #f2f2f0; }
+        .contact-wrapper iframe { display: block; width: 100%; height: 100%; border: 0; }
+        .contact-wrapper .modal-close { top: 0.9rem; right: 0.9rem; background: rgba(0,0,0,0.75); }
+
         /* Gallery block inside pop-up */
         .gallery-container {
             width: 100%;
@@ -1136,7 +1141,7 @@
         <div class="section-title section-title--bracket" aria-label="Collaborate" data-zh="合　作">C O L L A B O R A T E</div>
         <h2 style="font-size: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: 2rem;" data-zh="一起合作吧！">Let's connect!</h2>
         <div class="cta-row">
-            <a href="/contact/" class="btn" data-zh="洽詢">Inquire</a>
+            <a href="/contact/" class="btn" id="open-contact" data-zh="洽詢">Inquire</a>
         </div>
     </section>
 
@@ -1148,6 +1153,13 @@
             <span data-zh="&amp;copy; 2026 arthurliew.com 版權所有">&copy; 2026 arthurliew.com. All rights reserved.</span>
         </footer>
     </section>
+
+    <div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-label="Contact">
+        <div class="modal-wrapper contact-wrapper">
+            <button class="modal-close" aria-label="Close">&times;</button>
+            <iframe title="Contact" loading="lazy"></iframe>
+        </div>
+    </div>
 
     <script>
 
@@ -1284,6 +1296,20 @@
             modalInstance.classList.remove('active');
             bodyElement.classList.remove('modal-open');
         }
+
+        // Contact pop-up
+        (function () {
+            const btn = document.getElementById('open-contact');
+            const modal = document.getElementById('modal-contact');
+            const frame = modal.querySelector('iframe');
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                try { localStorage.setItem('lang', document.documentElement.lang === 'zh-Hant' ? 'zh' : 'en'); } catch (err) {}
+                frame.src = '/contact/?embed=' + Date.now();
+                modal.classList.add('active');
+                bodyElement.classList.add('modal-open');
+            });
+        })();
 
         // Close on escape key configuration rule
         window.addEventListener('keydown', (e) => {

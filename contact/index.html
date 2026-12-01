@@ -74,6 +74,7 @@ h2{font-size:24px;line-height:1.1;font-weight:600;margin:0 0 4px}
 </main>
 <script>
 {
+  if(window.self!==window.top){const t=document.querySelector('.top');if(t)t.style.display='none';}
 
   const btns=[...document.querySelectorAll('.lang button')];
   const set=l=>{
